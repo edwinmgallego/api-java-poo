@@ -8,36 +8,56 @@ import  servicios.PostService;
 import  modelo.Post;
 import  Interface.IDataFetcher;
 import java.util.List;
+import modelo.Pokemon;
+import servicios.PokemonService;
 
 /**
  *
  * @author cript
- */
-public class PokeApi {
+ */public class PokeApi {
 
-   public static void main(String[] args) {
+    public static void main(String[] args) {
         
-        // Principio de Inversión de Dependencias:
-        // Programamos contra una interfaz, no contra una implementación concreta.
-        IDataFetcher<Post> servicioDePosts = new PostService();
+        // 1. Usamos la Interfaz, pero creamos una instancia de PokemonService
+        IDataFetcher<Pokemon> pokeServicio = new PokemonService();
         
         try {
-            // --- Prueba 1: Obtener un solo Post ---
-            System.out.println("Obteniendo Post con ID 1...");
-            Post post = servicioDePosts.getById(1);
-            System.out.println("TÍTULO: " + post.getTitle());
-
-            System.out.println("---");
+            // --- Prueba 1: Obtener a Ditto (ID 132) ---
+            System.out.println("Buscando a Ditto (ID 132)...");
+            Pokemon ditto = pokeServicio.getById(132);
             
-            // --- Prueba 2: Obtener todos los Posts ---
-            System.out.println("Obteniendo todos los posts...");
-            List<Post> listaDePosts = servicioDePosts.getAll();
-            System.out.println("Total de posts recibidos: " + listaDePosts.size());
-            System.out.println("Título del post 5: " + listaDePosts.get(4).getTitle());
+            System.out.println("¡Encontrado!");
+            System.out.println("Nombre: " + ditto.getName());
+            System.out.println("Altura: " + ditto.getHeight());
+            System.out.println("Tipos: " + ditto.getTypes());
+            System.out.println("Habilidades: " + ditto.getAbilities());
+            System.out.println("URL de Imagen: " + ditto.getSpriteUrl());
+            System.out.println(ditto.toString()); // Imprime el resumen
 
+            System.out.println("------------------------------------");
+            
+            // --- Prueba 2: Obtener a Pikachu (ID 25) ---
+            System.out.println("Buscando a Pikachu (ID 25)...");
+            Pokemon pikachu = pokeServicio.getById(25);
+            
+            System.out.println("¡Encontrado!");
+            System.out.println("Nombre: " + pikachu.getName());
+            System.out.println("Tipos: " + pikachu.getTypes());
+            System.out.println("Habilidades: " + pikachu.getAbilities());
+            System.out.println(pikachu.toString());
+            
         } catch (Exception e) {
-            System.out.println("Error al comunicar con la API: " + e.getMessage());
+            System.out.println("Ocurrió un error: " + e.getMessage());
             e.printStackTrace();
+        }
+        
+        // --- Prueba 3: Probar el método getAll() (que fallará) ---
+        try {
+            System.out.println("------------------------------------");
+            System.out.println("Intentando obtener todos...");
+            pokeServicio.getAll();
+        } catch (Exception e) {
+            System.out.println("ERROR: " + e.getMessage());
         }
     }
 }
