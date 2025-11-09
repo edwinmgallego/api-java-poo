@@ -20,7 +20,7 @@ public interface IDataFetcher<T> {
     /**
      * Obtiene un solo objeto por su ID.
      */
-    T getById(int id) throws Exception; // Usamos Exception para agrupar IO/Interrupted
+    T getById(String  id) throws Exception; // Usamos Exception para agrupar IO/Interrupted
     
     /**
      * Obtiene una lista de todos los objetos.

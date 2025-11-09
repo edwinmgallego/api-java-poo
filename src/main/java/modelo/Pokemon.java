@@ -22,6 +22,7 @@ public class Pokemon {
     private String spriteUrl; // La URL de la imagen
     private List<String> types;
     private List<String> abilities;
+    private int totalStats; // <-- AÑADE ESTA LÍNEA
 
     // Constructor que recibe el JSON
     public Pokemon(JSONObject json) {
@@ -55,6 +56,14 @@ public class Pokemon {
             String abilityName = abilitySlot.getJSONObject("ability").getString("name");
             this.abilities.add(abilityName);
         }
+        // 5. Datos en Array (Estadísticas) y sumarlas <-- AÑADE ESTE BLOQUE
+    this.totalStats = 0;
+    JSONArray statsArray = json.getJSONArray("stats");
+    for (int i = 0; i < statsArray.length(); i++) {
+        JSONObject statObject = statsArray.getJSONObject(i);
+        this.totalStats += statObject.getInt("base_stat");
+    }
+        
     }
 
     // Getters para acceder a los datos
@@ -65,6 +74,9 @@ public class Pokemon {
     public String getSpriteUrl() { return spriteUrl; }
     public List<String> getTypes() { return types; }
     public List<String> getAbilities() { return abilities; }
+    // ...
+     
+    public int getTotalStats() { return totalStats; } // <-- AÑADE ESTA LÍNEA
 
     // Un toString para imprimirlo fácil
     @Override

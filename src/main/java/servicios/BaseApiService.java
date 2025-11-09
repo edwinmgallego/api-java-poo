@@ -57,12 +57,13 @@ public abstract class BaseApiService<T> implements IDataFetcher<T> {
     // Dependen de los métodos abstractos que los hijos deben implementar.
 
     @Override
-    public T getById(int id) throws Exception {
+    public T getById(String id) throws Exception {
         // 1. Obtiene la URL específica (método abstracto)
-        String url = getBaseUrl() + id; 
+       String url = getBaseUrl() + id.toLowerCase().trim(); 
         
         // 2. Obtiene el JSON (método concreto)
         String jsonString = getJsonString(url);
+     
         
         // 3. Parsea el String a JSONObject
         JSONObject jsonObject = new JSONObject(jsonString);
