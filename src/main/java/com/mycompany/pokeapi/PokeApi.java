@@ -4,8 +4,10 @@
 
 package com.mycompany.pokeapi;
 import java.io.IOException;
-import  servicios.ApiService;
+import  servicios.PostService;
 import  modelo.Post;
+import  Interface.IDataFetcher;
+import java.util.List;
 
 /**
  *
@@ -14,16 +16,28 @@ import  modelo.Post;
 public class PokeApi {
 
    public static void main(String[] args) {
-    ApiService apiService = new ApiService();
-    try {
-        Post post = apiService.getPost(5); // Sigue funcionando igual
-        if (post != null) {
-            System.out.println("¡Post recibido!");
-            System.out.println("ID: " + post.getId());
-            System.out.println("Título: " + post.getTitle());
+        
+        // Principio de Inversión de Dependencias:
+        // Programamos contra una interfaz, no contra una implementación concreta.
+        IDataFetcher<Post> servicioDePosts = new PostService();
+        
+        try {
+            // --- Prueba 1: Obtener un solo Post ---
+            System.out.println("Obteniendo Post con ID 1...");
+            Post post = servicioDePosts.getById(1);
+            System.out.println("TÍTULO: " + post.getTitle());
+
+            System.out.println("---");
+            
+            // --- Prueba 2: Obtener todos los Posts ---
+            System.out.println("Obteniendo todos los posts...");
+            List<Post> listaDePosts = servicioDePosts.getAll();
+            System.out.println("Total de posts recibidos: " + listaDePosts.size());
+            System.out.println("Título del post 5: " + listaDePosts.get(4).getTitle());
+
+        } catch (Exception e) {
+            System.out.println("Error al comunicar con la API: " + e.getMessage());
+            e.printStackTrace();
         }
-    } catch (IOException | InterruptedException e) {
-        e.printStackTrace();
     }
-}
 }
